@@ -5,19 +5,227 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>陳虹霏</title>
     <style>
+ html {
+      scroll-behavior: smooth;
+    }
   .text-box {
     border: 2px solid #333333; 
     padding: 15px 20px;        
-    width: 700px;        
+    width: 850px;        
     border-radius: 50px;       
     background-color: #f9f9f9; 
   }
+  .cen-box{
+    border: 2px solid #333333; 
+    padding: 15px 20px;        
+    width: 900px;             
+    background-color: #f9f9f9; 
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* 陰影核心語法 */
+}
+  
   .circle-img {
   width: 150px;
   height: 150px;
   border-radius: 50%;
   object-fit: cover; 
+    }
+     body{
+            font-family: "Microsoft JhengHei", sans-serif;
+            padding: 40px;
+            margin: 0;
+        }
+
+        /* 1. 外層容器：左右兩欄並排 */
+        .profile-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 50px; /* 左側照片欄與右側文字欄的間距 */
+        }
+
+        /* 2. 左側：照片垂直排列區（會隨著頁面滾動） */
+        .photo-column {
+            display: flex;
+            flex-direction: column; /* 讓照片由上往下排 */
+                    
+            flex-shrink: 0;
+        }
+
+        /* 單張照片的預留框 */
+        .photo-item {
+            width: 180px;           /* 照片寬度 */
+            height: 250px;          /* 照片高度 */
+            flex-direction: row;
+            background-color: #f9f9f9;
+            color: #666;
+            display: flex;
+            
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+        .photo-item::before {
+      content: "";
+        width: 28px;            /* 黑色長方形寬度，可依喜好調整 */
+       background: linear-gradient(to bottom, #111, #111);
+        flex-shrink: 0;         /* 避免被擠壓 */
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    
+        .info-section {
+            padding-top: 10px;
+        
+        }
+
+        .name-title {
+            font-size: 28px;
+            margin: 0 0 20px 35px;
+        }
+
+        .bio-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .bio-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .bio-list li::before {
+            content: "→";
+            margin-right: 16px;
+            font-weight: bold;
+        }
+
+    .portfolio-grid {
+      display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 個 .grid-item 橫向一列排開 */
+  gap: 32px;
+  max-width: 1100px;
+  margin: 40px auto;
+  align-items: center;
+  justify-items: center;
+    }
+
+    /* 單一項目卡片 */
+    .grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* 讓圖片與文字水平置中 */
+    }
+
+    /* 3. 強制正方形圖片設定 */
+    .square-photo {
+    width: 160px;         /* 可依喜好調整圖片大小 */
+  aspect-ratio: 1 / 1;  /* 維持正方形 */
+  object-fit: contain;  /* 完整顯示去背／拼貼圖 */
+  display: block;
+    }
+
+    /* 滑鼠移過圖片時的微放大互動 */
+    .grid-item a:hover .square-photo {
+      transform: scale(1.03);
+    }
+
+    /* 4. 下方錨點文字連結樣式（還原草圖底線風格） */
+    .anchor-link {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #222;
+      text-decoration: none;
+     
+      padding-bottom: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .portfolio-grid .anchor-link {
+  display: inline-block;
+  padding: 6px 20px;          /* 上下、左右內距，決定橢圓有多寬 */
+  border: 1.5px solid #111;    /* 橢圓邊框粗細與顏色 */
+  border-radius: 999px;        /* 讓左右變成圓弧橢圓 */
+  text-decoration: none;       /* 拿掉原本的底線 */
+  color: #111;
+  transition: all 0.25s ease;
 }
+
+/* 滑鼠移上去時的互動效果（可選） */
+.portfolio-grid .anchor-link:hover {
+  background-color: #111;
+  color: #fff;
+}
+
+    
+    /* --- 以下為頁面下方的錨點目標區塊範例 --- */
+    .content-section {
+     /* border-right: 8px solid #111111;*/
+      max-width: 720px;
+      margin: 0 auto 60px auto;
+      padding: 40px 24px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      min-height: 300px;
+    }
+
+   .content-section {
+  position: relative;
+  overflow: hidden;         /* 關鍵：裁掉超出右下角邊界的部分 */
+  max-width: 750px;
+  margin: 0 auto 60px auto;
+  padding: 40px 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.content-section > *:not(.corner-deco) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 保持原大小，往右下角推移，只留「左上角」在框內 */
+.content-section .corner-deco {
+  position: absolute;
+  right: 0;                 /* 圖片右緣對齊方塊右緣 */
+  bottom: 0;                /* 圖片下緣對齊方塊下緣 */
+  transform: translate(35%, 25%); /* 往右、往下推出，只露出左上角 */
+  opacity: 0.35;            /* 可依截圖喜歡的淡度微調 */
+  pointer-events: none;
+  z-index: 0;
+}
+.section-banner {
+ background: linear-gradient(to right, #ecd269, #58afcac4);
+  padding: 8px 16px;         /* 上下 8px、左右 16px 留白 */
+  width: 17%; 
+  clip-path: polygon(
+    0% 0%,                                                          /* 左上角（平直起點） */
+    100% 0%,                                                        /* 右上角（平直終點） */
+    97% 16%, 100% 34%, 96.5% 53%, 100% 72%, 97.5% 88%, 100% 100%,  /* 最右邊不規則鋸齒 */
+    0% 100%,                                                        /* 底部回到左下角 */
+    3% 84%, 0% 65%, 3.5% 46%, 0% 27%, 2.5% 12%                      /* 最左邊不規則鋸齒 */
+  );
+}
+.oval-title {
+  display: inline-block;
+  padding: 10px 30px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  transform: rotate(-0deg);
+      /* 讓整個橢圓微微傾斜 -2 度，更有手繪隨性感 */
+}
+
+
+   
 </style>
    
 </style>
@@ -27,135 +235,164 @@
     <table cellspacing="20">
                     <tr>
                         <td><img src="assets/95910.jpg" alt="頭像照片" class="circle-img"></td>
-                        <td> <h1>&nbsp;&nbsp;&nbsp;Phoebe的個人部落格</h1><p>
-                            <em>&nbsp;&nbsp;&nbsp;#共軛JP人 &nbsp; #沒有語言天賦之人 &nbsp; #選擇困難症患者</em></p></td>
+                        <td> <center> <h1>&nbsp;&nbsp;&nbsp;Phoebe的個人部落格</h1></center><p>
+                            <em>&nbsp;&nbsp;&nbsp;#共軛JP人 &nbsp; #固執的路癡 &nbsp; #選擇困難症患者</em></p></td>
                     </tr>
                 </table>
   </div>
    
-     <h4>
-        <a href="#idd1">關於我</a>
-        <a href="#idd2">求學經歷</a>
-        <a href="#idd3">音樂作品</a>
-        <a href="#idd4">影音作品</a>
-        <a href="#idd5">散文作品</a>
-        <a href="#idd6">生活點滴</a> 
-    </h4>
+    
 </body>
+<div></div>
+
 <main>
+
     <article id="idd1">
-
+<br>
+<br>
         <header>
-            <h3> ->關於我</h3>
+            <h2> - 關於我 -</h2>
         </header>
-            <section>
-                <table cellspacing="20">
-                    <tr>
-                        <td><img src="assets/96885.jpg" height="190" alt="Steven picture"></td>
-                        <td><h1>陳虹霏</h1><p>
-                            <em><strong><a href="https://www.ntue.edu.tw/">國立台北教育大學</a></strong>資訊科學系二年級學生</em></p></td>
-                         </tr>
-                </table>
-            </section>
-            <section>
-                <p>我是一位大學生，專注學習網際網路和Python 程式設計</p>
-                <p>此外，我也熱愛文學、音樂與旅遊，希望將人文藝術與科技結合，注入更多元的靈感與視野。</p>
-            </section>
-        </article>
+           <body>
 
-        <!-- 工作經歷介紹 -->
-        <article id="idd2">
-            <header>
-                <h2>->求學經歷</h2>
-            </header>
-            <section>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Dates</th>
-                            <th>Work</th>
-                            
-                             </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                        
-                            <td>2022-2025</td>
-                            <td> 國立新竹女子高級中學</td>
-                        </tr>
-                        <tr>
-                            <td>2025-至今</td>
-                            <td>國立台北教育大學</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </article>
-         <!-- 技能介紹 -->
-        <article >
-            <header>
-                <h4>技能</h4>
-            </header>
-            <section>
-                <table>
-                    <tr>
-                        <td>Java</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>C++</td>
-                        <td>⭐⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>Python</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                </table>
-            </section>
-    </article>
-    <!-- 音樂作品介紹 -->
-        <article id="idd3">
-            <h2>->音訊介紹</h2>
-            <h4>1.諸我成天</h4>
+    <div class="profile-container">
+        <!-- 左欄：多張照片由上往下排 -->
+        <div class="photo-column">
+            <div class="photo-item">
+                <img src="assets/100151.jpg" alt="個人照片">
+            </div>
+            <div class="photo-item">
+                 <img src="assets/99191.jpg" alt="個人照片">
+            </div>
+            <div class="photo-item">
+                <img src="assets/100150.jpg" alt="個人照片">
+            </div>
+           
+        </div>
+
+        <!-- 右欄：姓名與清單 -->
+        <div class="info-section">
+            <h1 class="name-title">陳虹霏 &nbsp; &nbsp; &nbsp; Phoebe</h1>
+              <br>
+             <ul class="bio-list">
+                <li>20歲，新竹人</li>
+                <li>國立台北教育大學資訊科學系二年級學生 在讀</li>
+                <li>國立新竹女子高級中學 畢業</li>
+                <li>國北古箏社 現任社長</li>
+                <li>手作飾品實習者</li>
+                <li>喜歡逛街，但是路痴</li>
+                <li>自我介紹</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+<br>
+<br>
+<div class="cen-box">
+    <center>
+        <h2>-&gt;&nbsp; &nbsp;  人生不設限，自在生長</h2>
+    
+    </center>
+</div>
+
+<br>
+ <img src="assets/2222.jpg" alt="總圖" width="900">
+<br>
+
+<br>
+
+
+<nav class="portfolio-grid">
+    <!-- 項目 1：音訊作品 -->
+    <div class="grid-item">
+      <a href="#idd3">
+        <img src="assets/S__2818054.jpg" alt="音訊作品" class="square-photo">
+      </a>
+      <br>
+      <a href="#idd3" class="anchor-link">音訊作品</a>
+    </div>
+
+    <!-- 項目 2：影音作品 -->
+    <div class="grid-item">
+      <a href="#idd4">
+        <img src="assets/S__2818057.jpg" alt="影音作品"  class="square-photo">
+      </a>
+      <br>
+      <a href="#idd4" class="anchor-link">影音作品</a>
+    </div>
+
+    <!-- 項目 3：散文作品 -->
+    <div class="grid-item">
+      <a href="#idd5">
+        <img src="assets/S__2818053.jpg" alt="散文作品" class="square-photo">
+      </a>
+      <br>
+      <a href="#idd5" class="anchor-link">散文作品</a>
+    </div>
+
+    <!-- 項目 4：生活點滴 -->
+    <div class="grid-item">
+      <a href="#idd6">
+        <img src="assets/S__2818056.jpg" alt="生活點滴" class="square-photo">
+      </a>
+      <br>
+      <a href="#idd6" class="anchor-link">生活點滴</a>
+    </div>
+  </nav>
+
+
+<br>
+<br>
+<br>
+<section id="idd3" class="content-section">
+    <h2 class="section-banner">音訊作品</h2>
+     <h4>1.諸我成天</h4>
             <p>簡介：這首歌用Suno創作 曲風是中式古典，「順天意，承因果，今日方知我是我」，描寫的是人的選擇和命運千絲萬縷的關係</p>
             <audio controls>
                 <source src="assets/f5adc3b1-7be5-421e-969d-a575d803744b.mp3" type="audio/mpeg">
             </audio>
+            <div>
+            <input type="range" min="5" max="10">
+            <label for="volume">Volume</label>
+            </div>
             <h4>2.情中老</h4>
             <p>簡介：這首歌用Suno創作 曲風是經典老歌＋中式古典，「莫言多病為多情，此身甘向情中老」，描寫對愛情長久美好的盼望</p>
             <audio controls>
                 <source src="assets/e35eeaf7-de33-47c4-b427-98a8cf3982da.mp3" type="audio/mpeg">
             </audio>
-        </article>
+            <div>
+            <input type="range" min="5" max="10">
+            <label for="volume">Volume</label>
+            </div>
+          <img src="assets/S__2818054.jpg" alt="" class="corner-deco">
+  </section>
 
-        <!-- 視訊作品介紹 -->
-        <article id="idd4">
-            <h2>->影音介紹</h2>
-             <h4>作品：歡迎回家</h4>
+  <section id="idd4" class="content-section">
+    <h2 class="oval-title">影音作品</h2>
+    <h4>作品：歡迎回家</h4>
             <video controls width="400">
                 
                 <!-- 改為你的作品 -->
                 <source src="assets/b639dbc3-d077-4385-9f6c-ae8c4812f3f3.mp4" type="audio/mpeg">                
             </video>
-            &nbsp;&nbsp;<!-- 添加間隔 -->
-            
-        </article>
+           <img src="assets/S__2818057.jpg" alt="" class="corner-deco">
+  </section>
 
-        <!-- 嵌入PDF文件 -->
-        <article id="idd5">
-            <h2>->散文作品</h2>
-            <!-- 改為你的作品 -->
-              <h4>1.秋天是一首抒情詩</h4>
+  <section id="idd5" class="content-section">
+    <h2 class="section-banner">散文作品</h2>
+     <h4>1.秋天是一首抒情詩</h4>
             <embed src="assets/秋天是一首抒情詩.pdf" width="350" height="450">
             <h4>2.抽屜</h4>
             <embed src="assets/抽屜.pdf" width="350" height="450">
-        </article>
-        <br>
-        <br>
-         <!-- 圖片作品集介紹與描述 -->
-        <article id="idd6">
-            <h2>->生活點滴</h2>
-            <figure style="display:inline-block;">
+            <img src="assets/S__2818053.jpg" alt="" class="corner-deco">
+  </section>
+
+  <section id="idd6" class="content-section">
+    &nbsp;&nbsp;<h2 class="oval-title">生活點滴</h2>
+    <br>
+     <figure style="display:inline-block;">
                 <h4>115.8&nbsp;西安遊</h4>
                 <img src="assets/95911.jpg" alt="古寺小貓" width="150">
                 <img src="assets/96875.jpg" alt="古寺" width="150">
@@ -167,10 +404,16 @@
                 <img src="assets/96881_0.jpg" alt="北京" width="150">
                 <figcaption></figcaption>
             </figure>
-        </article>
+             <img src="assets/S__2818056.jpg" alt="" class="corner-deco">
+  </section>
+    <!-- 音樂作品介紹 -->
+       
 
-        <br>
-        <br>
+        <!-- 互動元素 -->
+        <details>
+            <summary>點擊查看學習提示</summary>
+            <p>建議攜帶筆記本與筆，方便隨時記錄課堂中的關鍵知識點與靈感。</p>
+        </details>
 
     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14461.284193149417!2d121.53701394796371!3d25.023176573826273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a908a8232611%3A0xeebfb2d71a5025c7!2z5ZyL56uL6Ie65YyX5pWZ6IKy5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1794897485709!5m2!1szh-TW!2stw" width="400" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
@@ -178,5 +421,6 @@
 <footer>
      <h4>若有任何問題，歡迎使用下方電子郵件連接私信我～感謝您</h4>
     <a href="mailto:phoebe200695@gmail.com">寄信連結</a>
+    <small>聯絡我:0905191217</small>
 </footer>
 </html>
