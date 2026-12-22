@@ -174,28 +174,39 @@
     /* 4 欄作品導覽 */
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px;
-      max-width: 1100px;
-      margin: 36px auto 56px;
-      align-items: center;
-      justify-items: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 36px auto 56px;
+  align-items: stretch;      /* 讓 4 個格子等高 */
+  justify-items: center;
     }
 
     .grid-item {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
+  flex-direction: column;
+  align-items: center;       /* 圖片與按鈕水平置中 */
+  justify-content: space-between; /* 圖片靠上、按鈕統一貼齊底部 */
+  gap: 12px;
+  width: 100%;
+  text-align: center;
     }
+    .grid-item > a:first-child {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
 
     .square-photo {
-      width: min(100%, 160px);
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      border-radius: 12px;
-      transition: transform 0.25s ease;
+      width: 160px;              /* 固定視覺寬高，確保四張大小一致 */
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;       /* 若想填滿正方形可改 cover */
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+  transition: transform 0.25s ease;
     }
 
     .grid-item a:hover .square-photo {
@@ -203,15 +214,16 @@
     }
 
     .anchor-link {
-      display: inline-block;
-      padding: 6px 20px;
-      border: 1.5px solid #111;
-      border-radius: 999px;
-      text-decoration: none;
-      color: #111;
-      font-size: 1.05rem;
-      font-weight: 500;
-      transition: all 0.25s ease;
+       display: inline-block;
+  margin-top: auto;          /* 把按鈕往下推，四顆按鈕永遠排在同一條水平線 */
+  padding: 6px 20px;
+  border: 1.5px solid #111;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #111;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
     }
 
     .anchor-link:hover {
@@ -242,8 +254,8 @@
   right: 0;
   bottom: 0;
   width: clamp(220px, 38vw, 340px); /* 從原本 160px 放大並隨螢幕調整 */
-  transform: translate(28%, 22%);   /* 數值越小，露出的浮水印面積越大 */
-  opacity: 0.32;                    /* 想更明顯可調到 0.4～0.5 */
+  transform: translate(20%, 15%);   /* 數值越小，露出的浮水印面積越大 */
+  opacity: 0.39;                    /* 想更明顯可調到 0.4～0.5 */
   pointer-events: none;
   z-index: 0;
     }
@@ -755,7 +767,7 @@
 
        <section id="idd7" class="content-section">
         <h2 class="section-banner">學習心得</h2>
-         <p class="mb-3"><strong>創作理念：</strong>在這次課程中，從零基礎開始學架設網站，成就感非常大。從基本的 HTML 框架，到後期 CSS 的美編與響應式調整，和我自學時不同，不再停留在表面皮毛，而是真正看懂結構與技術細節。尤其在解決不同螢幕寬度、連結預覽卡片與素材路徑整合的過程中，我學會了如何兼顧排版與使用體驗。這份收穫其實遠遠不止課堂上所學：在研究網頁安全時，能看懂前端程式，讓開發與資安視角彼此串聯。是對我非常大的一步助益</p>
+         <p class="mb-3">在這次課程中，從零基礎開始學架設網站，成就感非常大。從基本的 HTML 框架，到後期 CSS 的美編與響應式調整，和我自學時不同，不再停留在表面皮毛，而是真正看懂結構與技術細節。尤其在解決不同螢幕寬度、連結預覽卡片與素材路徑整合的過程中，我學會了如何兼顧排版與使用體驗。這份收穫其實遠遠不止課堂上所學：在研究網頁安全時，能看懂前端程式，讓開發與資安視角彼此串聯。是對我非常大的一步助益</p>
 
         
 
